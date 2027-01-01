@@ -10,5 +10,6 @@ const Produits = [
   { id: 9, title: "Gucci Bloom Eau de", category: "fragrances", price: 79.99, discountPercentage: 14.44, stock: 93, thumbnail: "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/thumbnail.webp" },
   { id: 10, title: "Apple", category: "groceries", price: 1.99, discountPercentage: 8.15, stock: 8, thumbnail: "https://cdn.dummyjson.com/product-images/groceries/apple/thumbnail.webp" },
 ];
+export const categories = ["beauty", "fragrances", "groceries"];
 
 export default Produits;
