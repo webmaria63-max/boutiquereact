@@ -7,11 +7,13 @@ import ProductList from "./Components/ProductList";
 import { useState } from "react";
 import Panier from "./Components/Panier";
 import CategoryFilter from "./Components/CategoryFilter";
+import BarreRecherche from "./Components/BarreRecherche";
 
 const App = () => {
   const [panier, setPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
   const [categorie, setCategorie] = useState("Tous");
+  const [recherche, setRecherche] = useState("");
 
   const ajouterAuPanier = (produit) => {
     setPanier((ancien) =>
@@ -33,9 +35,10 @@ const App = () => {
     }
   };
 
-  const produitsFiltres = categorie === "Tous"
-    ? Produits
-    : Produits.filter((p) => p.category === categorie);
+  const produitsFiltres = Produits.filter((p) =>
+  (categorie === "Tous" || p.category === categorie) &&
+  p.title.toLowerCase().includes(recherche.toLowerCase())
+);
 
   return (
     <>
@@ -48,15 +51,21 @@ const App = () => {
           setCategorie={setCategorie}
         />
       </Section>
+<Section titre="Nos produits">
 
-      <Section titre="Nos produits">
-        <ProductList
-          produits={produitsFiltres}
-          ajouterAuPanier={ajouterAuPanier}
-          favoris={favoris}
-          basculerFavori={basculerFavori}
-        />
-      </Section>
+  <BarreRecherche
+    value={recherche}
+    onChange={(e) => setRecherche(e.target.value)}
+  />
+
+  <ProductList
+    produits={produitsFiltres}
+    ajouterAuPanier={ajouterAuPanier}
+    favoris={favoris}
+    basculerFavori={basculerFavori}
+  />
+
+</Section>
 
       <div id="panier">
         <Section titre="Mon panier">
