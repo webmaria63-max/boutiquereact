@@ -8,6 +8,7 @@ import { useState } from "react";
 import Panier from "./Components/Panier";
 import CategoryFilter from "./Components/CategoryFilter";
 import BarreRecherche from "./Components/BarreRecherche";
+import FormulaireContact from "./Components/FormulaireContact";
 
 const App = () => {
   const [panier, setPanier] = useState([]);
@@ -75,6 +76,10 @@ const App = () => {
           />
         </Section>
       </div>
+
+<Section titre="Contactez-nous">
+  <FormulaireContact />
+</Section>
 
       <Footer />
     </>
