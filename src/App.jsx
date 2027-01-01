@@ -1,4 +1,4 @@
-import './App.css';
+import "./App.css";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
 import Section from "./Components/Section";
@@ -9,14 +9,18 @@ import Panier from "./Components/Panier";
 import CategoryFilter from "./Components/CategoryFilter";
 import BarreRecherche from "./Components/BarreRecherche";
 import FormulaireContact from "./Components/FormulaireContact";
+import FormulaireCommande from "./Components/FormulaireCommande";
 
 const App = () => {
   const [panier, setPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
   const [categorie, setCategorie] = useState("Tous");
   const [recherche, setRecherche] = useState("");
+  const [nomCommande, setNomCommande] = useState("");
 
   const ajouterAuPanier = (produit) => {
+    setNomCommande("");
+
     setPanier((ancien) =>
       ancien.some((p) => p.id === produit.id)
         ? ancien
@@ -36,10 +40,15 @@ const App = () => {
     }
   };
 
+  const confirmerCommande = (nom) => {
+    setPanier([]);
+    setNomCommande(nom || "client");
+  };
+
   const produitsFiltres = Produits.filter((p) =>
-  (categorie === "Tous" || p.category === categorie) &&
-  p.title.toLowerCase().includes(recherche.toLowerCase())
-);
+    (categorie === "Tous" || p.category === categorie) &&
+    p.title.toLowerCase().includes(recherche.toLowerCase())
+  );
 
   return (
     <>
@@ -52,21 +61,20 @@ const App = () => {
           setCategorie={setCategorie}
         />
       </Section>
-<Section titre="Nos produits">
 
-  <BarreRecherche
-    value={recherche}
-    onChange={(e) => setRecherche(e.target.value)}
-  />
+      <Section titre="Nos produits">
+        <BarreRecherche
+          value={recherche}
+          onChange={(e) => setRecherche(e.target.value)}
+        />
 
-  <ProductList
-    produits={produitsFiltres}
-    ajouterAuPanier={ajouterAuPanier}
-    favoris={favoris}
-    basculerFavori={basculerFavori}
-  />
-
-</Section>
+        <ProductList
+          produits={produitsFiltres}
+          ajouterAuPanier={ajouterAuPanier}
+          favoris={favoris}
+          basculerFavori={basculerFavori}
+        />
+      </Section>
 
       <div id="panier">
         <Section titre="Mon panier">
@@ -74,12 +82,24 @@ const App = () => {
             panier={panier}
             supprimerDuPanier={supprimerDuPanier}
           />
+
+          {panier.length > 0 && (
+            <FormulaireCommande
+              onConfirmer={confirmerCommande}
+            />
+          )}
+
+          {nomCommande && (
+            <p>
+              Merci {nomCommande}, votre commande est enregistrée
+            </p>
+          )}
         </Section>
       </div>
 
-<Section titre="Contactez-nous">
-  <FormulaireContact />
-</Section>
+      <Section titre="Contactez-nous">
+        <FormulaireContact />
+      </Section>
 
       <Footer />
     </>
